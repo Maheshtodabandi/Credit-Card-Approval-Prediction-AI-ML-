@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Predict | Credit Card Approval Predictor{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Credit Card Approval Prediction</h1>
+        <p>Enter applicant information below to predict approval likelihood.</p>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="container">
+        <form method="POST" action="{{ url_for('predict') }}" class="prediction-form">
+            <fieldset class="form-group-section">
+                <legend>Personal Information</legend>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select gender</option>
+                            {% for option in form_options.gender %}
+                                <option value="{{ option }}" {% if form_data.get('gender') == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="18" max="80"
+                               placeholder="{{ numeric_fields.age.placeholder }}"
+                               value="{{ form_data.get('age', '') }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="education">Education</label>
+                        <select id="education" name="education" required>
+                            <option value="">Select education level</option>
+                            {% for option in form_options.education %}
+                                <option value="{{ option }}" {% if form_data.get('education') == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="marital_status">Marital Status</label>
+                        <select id="marital_status" name="marital_status" required>
+                            <option value="">Select marital status</option>
+                            {% for option in form_options.marital_status %}
+                                <option value="{{ option }}" {% if form_data.get('marital_status') == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="dependents">Number of Dependents</label>
+                        <input type="number" id="dependents" name="dependents" min="0" max="10"
+                               placeholder="{{ numeric_fields.dependents.placeholder }}"
+                               value="{{ form_data.get('dependents', '') }}" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-group-section">
+                <legend>Employment &amp; Location</legend>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="employment_type">Employment Type</label>
+                        <select id="employment_type" name="employment_type" required>
+                            <option value="">Select employment type</option>
+                            {% for option in form_options.employment_type %}
+                                <option value="{{ option }}" {% if form_data.get('employment_type') == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="property_area">Property Area</label>
+                        <select id="property_area" name="property_area" required>
+                            <option value="">Select property area</option>
+                            {% for option in form_options.property_area %}
+                                <option value="{{ option }}" {% if form_data.get('property_area') == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="income">Annual Income ($)</label>
+                        <input type="number" id="income" name="income" min="0" max="1000000"
+                               placeholder="{{ numeric_fields.income.placeholder }}"
+                               value="{{ form_data.get('income', '') }}" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-group-section">
+                <legend>Financial Details</legend>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="credit_score">Credit Score</label>
+                        <input type="number" id="credit_score" name="credit_score" min="300" max="850"
+                               placeholder="{{ numeric_fields.credit_score.placeholder }}"
+                               value="{{ form_data.get('credit_score', '') }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="existing_loans">Existing Loans</label>
+                        <input type="number" id="existing_loans" name="existing_loans" min="0" max="10"
+                               placeholder="{{ numeric_fields.existing_loans.placeholder }}"
+                               value="{{ form_data.get('existing_loans', '') }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="loan_amount">Requested Loan Amount ($)</label>
+                        <input type="number" id="loan_amount" name="loan_amount" min="1000" max="1000000"
+                               placeholder="{{ numeric_fields.loan_amount.placeholder }}"
+                               value="{{ form_data.get('loan_amount', '') }}" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="loan_term_months">Loan Term (Months)</label>
+                        <select id="loan_term_months" name="loan_term_months" required>
+                            <option value="">Select loan term</option>
+                            {% for option in form_options.loan_term_months %}
+                                <option value="{{ option }}" {% if form_data.get('loan_term_months') == option|string %}selected{% endif %}>{{ option }} months</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">Predict Approval</button>
+                <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

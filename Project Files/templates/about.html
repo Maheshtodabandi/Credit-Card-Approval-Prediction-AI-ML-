@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}About | Credit Card Approval Predictor{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>About This Application</h1>
+        <p>Learn how the credit card approval prediction system works.</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container about-content">
+        <article class="about-block">
+            <h2>Overview</h2>
+            <p>
+                This Flask web application demonstrates how machine learning can assist in
+                credit card and loan approval decisions. Users enter applicant details through
+                an interactive form, and a trained Random Forest classifier returns a prediction
+                with a confidence score.
+            </p>
+        </article>
+
+        <article class="about-block">
+            <h2>Model Features</h2>
+            <p>The model considers the following 11 input features:</p>
+            <ul class="feature-list">
+                <li>Gender, Age, Education, Marital Status</li>
+                <li>Employment Type and Property Area</li>
+                <li>Annual Income and Credit Score</li>
+                <li>Existing Loans, Loan Amount, Loan Term, and Dependents</li>
+            </ul>
+        </article>
+
+        <article class="about-block">
+            <h2>Technology Stack</h2>
+            <ul class="tech-list">
+                <li><strong>Backend:</strong> Python Flask</li>
+                <li><strong>ML:</strong> scikit-learn Random Forest Classifier</li>
+                <li><strong>Frontend:</strong> HTML, CSS (Jinja2 templates)</li>
+            </ul>
+        </article>
+
+        <div class="about-actions">
+            <a href="{{ url_for('predict') }}" class="btn btn-primary">Try a Prediction</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

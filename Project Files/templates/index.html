@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Credit Card Approval Predictor{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <span class="badge">Machine Learning Powered</span>
+            <h1>Credit Card Approval Prediction</h1>
+            <p class="hero-subtitle">
+                An interactive web application that uses a trained machine learning model
+                to predict whether a credit card or loan application is likely to be approved
+                based on applicant financial and personal details.
+            </p>
+            <div class="hero-actions">
+                <a href="{{ url_for('predict') }}" class="btn btn-primary">Start Prediction</a>
+                <a href="{{ url_for('about') }}" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <div class="stat-card">
+                <span class="stat-value">11</span>
+                <span class="stat-label">Input Features</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">RF</span>
+                <span class="stat-label">Random Forest Model</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">Instant</span>
+                <span class="stat-label">Real-time Results</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Enter Applicant Details</h3>
+                <p>Fill in personal, employment, and financial information through an easy-to-use form.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>ML Model Analysis</h3>
+                <p>Our Random Forest classifier analyzes patterns learned from thousands of training samples.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>View Prediction</h3>
+                <p>Receive an instant approval or rejection prediction along with a confidence score.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container cta-content">
+        <h2>Ready to test an application?</h2>
+        <p>Enter applicant details and get a prediction in seconds.</p>
+        <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">Go to Prediction Form</a>
+    </div>
+</section>
+{% endblock %}

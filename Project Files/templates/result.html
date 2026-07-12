@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Result | Credit Card Approval Predictor{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Prediction Result</h1>
+        <p>Based on the applicant details you provided, here is the model's prediction.</p>
+    </div>
+</section>
+
+<section class="result-section">
+    <div class="container">
+        <div class="result-card {% if result.approved %}result-approved{% else %}result-rejected{% endif %}">
+            <div class="result-icon">
+                {% if result.approved %}✅{% else %}❌{% endif %}
+            </div>
+            <h2 class="result-status">
+                {% if result.approved %}
+                    Application Likely Approved
+                {% else %}
+                    Application Likely Rejected
+                {% endif %}
+            </h2>
+            <p class="result-confidence">Confidence: <strong>{{ result.confidence }}%</strong></p>
+            <div class="confidence-bar">
+                <div class="confidence-fill" style="width: {{ result.confidence }}%;"></div>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Applicant Summary</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="summary-label">Gender</span>
+                    <span class="summary-value">{{ result.applicant.gender }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Age</span>
+                    <span class="summary-value">{{ result.applicant.age }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Education</span>
+                    <span class="summary-value">{{ result.applicant.education }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Marital Status</span>
+                    <span class="summary-value">{{ result.applicant.marital_status }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Employment</span>
+                    <span class="summary-value">{{ result.applicant.employment_type }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Property Area</span>
+                    <span class="summary-value">{{ result.applicant.property_area }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Annual Income</span>
+                    <span class="summary-value">${{ "{:,}".format(result.applicant.income) }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Credit Score</span>
+                    <span class="summary-value">{{ result.applicant.credit_score }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Existing Loans</span>
+                    <span class="summary-value">{{ result.applicant.existing_loans }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Loan Amount</span>
+                    <span class="summary-value">${{ "{:,}".format(result.applicant.loan_amount) }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Loan Term</span>
+                    <span class="summary-value">{{ result.applicant.loan_term_months }} months</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Dependents</span>
+                    <span class="summary-value">{{ result.applicant.dependents }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            <a href="{{ url_for('predict') }}" class="btn btn-primary">New Prediction</a>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
